@@ -25,7 +25,7 @@ class Event extends Model
 
     public function tikets()
     {
-        return $this->hasMany(related: Tiket::class);
+        return $this->hasMany(related: Tiket::class); //event punya banyak tiket
     }
 
     public function kategori()
