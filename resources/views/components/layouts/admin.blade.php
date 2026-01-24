@@ -14,7 +14,7 @@
     <div class="drawer lg:drawer-open w-full min-h-screen bg-gray-50">
         <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
         <div class="drawer-content">
-            <!-- Navbar -->
+            {{-- <!-- Navbar -->
             <nav class="navbar w-full bg-base-300">
                 <label for="my-drawer-4" aria-label="open sidebar" class="btn btn-square btn-ghost lg:hidden">
                     <!-- Sidebar toggle icon -->
@@ -27,7 +27,7 @@
                         <path d="M14 10l2 2l-2 2"></path>
                     </svg>
                 </label>
-            </nav>
+            </nav> --}}
             <!-- Page content -->
             {{ $slot }}
         </div>
