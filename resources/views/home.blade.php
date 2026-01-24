@@ -32,7 +32,7 @@
                     :date="$event->tanggal_waktu" 
                     :location="$event->lokasi"
                     :price="$event->tikets_min_harga" 
-                    :image="$event->gambar" 
+                    :image="$event->gambar ?? 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp'" 
                     :href="route('events.show', $event)" />
             @endforeach
         </div>

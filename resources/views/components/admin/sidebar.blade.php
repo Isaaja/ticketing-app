@@ -48,6 +48,20 @@
                 </a>
             </li>
 
+              <!-- Manajemen Tiket -->
+              <li class="{{ request()->routeIs('admin.ticket.*') ? 'bg-gray-200 rounded-lg' : '' }}">
+                <a href="{{ route('admin.ticket.index') }}"
+                    class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="History">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7z"></path>
+                        <line x1="12" y1="7" x2="12" y2="19"></line>
+                    </svg>
+
+                    <span class="is-drawer-close:hidden">Manajemen Tiket</span>
+                </a>
+            </li>
+
             <!-- History item -->
             <li class="{{ request()->routeIs('admin.histories.*') ? 'bg-gray-200 rounded-lg' : '' }}">
                 <a href="{{ route('admin.histories.index') }}"
@@ -59,7 +73,7 @@
                     </svg>
                     <span class="is-drawer-close:hidden">History Pembelian</span>
                 </a>
-            </li>
+            </li>       
         </ul>
 
         <!-- logout -->
