@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Event;
 use App\Models\Tiket;
 use Illuminate\Http\Request;
 
@@ -13,7 +14,10 @@ class TiketController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.ticket.index', [
+            'tickets' => Tiket::with('event')->get(),
+            'events'  => Event::all(),
+        ]);
     }
 
     /**
@@ -39,7 +43,7 @@ class TiketController extends Controller
         // Create the ticket
         Tiket::create($validatedData);
 
-        return redirect()->route('admin.events.show', $validatedData['event_id'])->with('success', 'Ticket berhasil ditambahkan.');
+        return redirect()->route('admin.ticket.index')->with('success', 'Ticket berhasil ditambahkan.');
     }
 
     /**
@@ -55,7 +59,9 @@ class TiketController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $ticket = Tiket::findOrFail($id);
+        $events = Event::all();
+        return view('admin.ticket.edit', compact('ticket', 'events'));
     }
 
     /**
@@ -66,6 +72,7 @@ class TiketController extends Controller
         $ticket = Tiket::findOrFail($id);
 
         $validatedData = $request->validate([
+            'event_id' => 'required|exists:events,id',
             'tipe' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
@@ -73,7 +80,7 @@ class TiketController extends Controller
 
         $ticket->update($validatedData);
 
-        return redirect()->route('admin.events.show', $ticket->event_id)->with('success', 'Ticket berhasil diperbarui.');
+        return redirect()->route('admin.ticket.index')->with('success', 'Ticket berhasil diperbarui.');
     }
 
     /**
@@ -82,9 +89,8 @@ class TiketController extends Controller
     public function destroy(string $id)
     {
         $ticket = Tiket::findOrFail($id);
-        $eventId = $ticket->event_id;
         $ticket->delete();
 
-        return redirect()->route('admin.events.show', $eventId)->with('success', 'Ticket berhasil dihapus.');
+        return redirect()->route('admin.ticket.index')->with('success', 'Ticket berhasil dihapus.');
     }
 }
