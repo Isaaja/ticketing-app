@@ -13,7 +13,7 @@ class EventController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index()  //menampilkan tampilan manajemen event
     {
         $events = Event::all();
         return view('admin.event.index', compact('events'));
@@ -22,7 +22,7 @@ class EventController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create() //mengambil kategori dari manajemen kategori
     {
         $categories = Kategori::all();
         return view('admin.event.create', compact('categories'));
@@ -31,7 +31,7 @@ class EventController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request) //menambah event
     {
         $validatedData = $request->validate([
             'judul' => 'required|string|max:255',
@@ -59,7 +59,7 @@ class EventController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id) //menambahkan kategori sesuai dengan kategori yg sudah dibuat
     {
         $event = Event::findOrFail($id);
         $categories = Kategori::all();
@@ -71,7 +71,7 @@ class EventController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id) //edit kategori yg sudah dibuat
     {
         $event = Event::findOrFail($id);
         $categories = Kategori::all();
@@ -81,7 +81,7 @@ class EventController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id) //update event
     {
         try {
             $event = Event::findOrFail($id);
@@ -113,7 +113,7 @@ class EventController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id) //hapus event
     {
         $event = Event::findOrFail($id);
         $event->delete();
